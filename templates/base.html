@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="FloodMedic — Safe healthcare routing during floods. Emergency response platform for Bangladesh."/>
+  <title>{% block title %}FloodMedic{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{navy:{DEFAULT:'#061A2E'},royal:{DEFAULT:'#0F4C81'}}}}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="fm-nav sticky top-0 z-50 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Brand -->
+      <a href="{{ url_for('index') }}" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+          <i class="fa-solid fa-shield-halved text-white text-sm"></i>
+        </div>
+        <span class="font-bold text-lg text-white tracking-tight">Flood<span class="text-cyan-300">Medic</span></span>
+      </a>
+
+      <!-- Desktop nav -->
+      <div class="hidden md:flex items-center gap-1">
+        <a href="{{ url_for('index') }}"     class="fm-nav-link {% if request.endpoint=='index'     %}active{% endif %}"><i class="fa-solid fa-house text-xs"></i><span data-i18n="nav.home">Home</span></a>
+        <a href="{{ url_for('citizen') }}"   class="fm-nav-link {% if request.endpoint=='citizen'   %}active{% endif %}"><i class="fa-solid fa-person-walking text-xs"></i><span data-i18n="nav.citizen">Citizen Portal</span></a>
+        <a href="{{ url_for('report') }}"    class="fm-nav-link {% if request.endpoint=='report'    %}active{% endif %}"><i class="fa-solid fa-triangle-exclamation text-xs"></i><span data-i18n="nav.report">Report Incident</span></a>
+        <a href="{{ url_for('dashboard') }}" class="fm-nav-link {% if request.endpoint=='dashboard' %}active{% endif %}"><i class="fa-solid fa-chart-bar text-xs"></i><span data-i18n="nav.dashboard">Dashboard</span></a>
+      </div>
+
+      <!-- Right controls -->
+      <div class="flex items-center gap-2">
+        <!-- Language toggle -->
+        <button id="langToggle" class="fm-btn-ghost text-xs font-semibold" title="Switch language">বাংলা</button>
+        <!-- Theme toggle -->
+        <button id="themeToggle" class="fm-btn-ghost w-9 h-9 flex items-center justify-center p-0" title="Toggle theme">
+          <i id="themeIcon" class="fa-solid fa-moon"></i>
+        </button>
+        <!-- Mobile menu btn -->
+        <button id="mobileMenuBtn" class="md:hidden fm-btn-ghost w-9 h-9 flex items-center justify-center p-0">
+          <i id="menuIcon" class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden pb-4 pt-2 border-t border-white/10">
+      <div class="flex flex-col gap-1">
+        <a href="{{ url_for('index') }}"     class="fm-nav-link {% if request.endpoint=='index'     %}active{% endif %}"><i class="fa-solid fa-house w-4"></i><span data-i18n="nav.home">Home</span></a>
+        <a href="{{ url_for('citizen') }}"   class="fm-nav-link {% if request.endpoint=='citizen'   %}active{% endif %}"><i class="fa-solid fa-person-walking w-4"></i><span data-i18n="nav.citizen">Citizen Portal</span></a>
+        <a href="{{ url_for('report') }}"    class="fm-nav-link {% if request.endpoint=='report'    %}active{% endif %}"><i class="fa-solid fa-triangle-exclamation w-4"></i><span data-i18n="nav.report">Report Incident</span></a>
+        <a href="{{ url_for('dashboard') }}" class="fm-nav-link {% if request.endpoint=='dashboard' %}active{% endif %}"><i class="fa-solid fa-chart-bar w-4"></i><span data-i18n="nav.dashboard">Dashboard</span></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>{% block content %}{% endblock %}</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="fm-footer mt-auto">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-shield-halved text-cyan-300 text-sm"></i>
+      <span class="text-white font-semibold">FloodMedic</span>
+    </div>
+    <p data-i18n="footer.text">Bangladesh Flood Emergency Response — Day 1 MVP — Built for public safety.</p>
+    <div class="flex items-center gap-1.5 text-xs">
+      <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+      <span data-i18n="status.operational">System Operational</span>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

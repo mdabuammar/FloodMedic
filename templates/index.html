@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% block title %}FloodMedic — Safe Healthcare Routing During Floods{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="fm-hero py-20 md:py-28">
+  <div class="fm-hero-grid"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- Left -->
+      <div>
+        <div class="inline-flex items-center gap-2 bg-white/10 text-cyan-200 text-xs font-semibold px-4 py-1.5 rounded-full mb-7 border border-white/15">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse"></span>
+          <span data-i18n="hero.badge">Bangladesh Flood Emergency Response — MVP</span>
+        </div>
+        <h1 class="text-5xl md:text-6xl font-black text-white leading-tight mb-3">
+          <span data-i18n="hero.h1.1">Flood</span><span class="text-cyan-300" data-i18n="hero.h1.2">Medic</span>
+        </h1>
+        <p class="text-xl text-cyan-200 font-medium mb-5" data-i18n="hero.tagline">Safe routes to healthcare during floods</p>
+        <p class="text-white/70 text-base leading-relaxed mb-9 max-w-lg" data-i18n="hero.desc">FloodMedic helps citizens find reachable clinics and hospitals when floods block normal roads.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="{{ url_for('citizen') }}" class="fm-btn fm-btn-primary bg-white text-royal hover:bg-gray-100 px-7 py-3.5">
+            <i class="fa-solid fa-route"></i><span data-i18n="hero.btn.route">Find Safe Route</span>
+          </a>
+          <a href="{{ url_for('report') }}" class="fm-btn fm-btn-outline border-white/40 text-white hover:bg-white hover:text-royal px-7 py-3.5">
+            <i class="fa-solid fa-triangle-exclamation"></i><span data-i18n="hero.btn.report">Report Road Condition</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: status card -->
+      <div class="hidden lg:block">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 max-w-sm ml-auto">
+          <div class="flex items-center justify-between mb-5">
+            <span class="text-white/60 text-xs font-semibold uppercase tracking-wider">Live Status</span>
+            <span class="flex items-center gap-1.5 text-xs text-cyan-300 font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse"></span>Active</span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between bg-red-500/15 border border-red-400/25 rounded-xl px-4 py-3">
+              <div class="flex items-center gap-2.5 text-white text-sm"><i class="fa-solid fa-water text-red-400 w-4"></i>Flood Risk</div>
+              <span class="text-xs font-bold text-red-300 bg-red-500/20 px-2.5 py-1 rounded-full">High</span>
+            </div>
+            <div class="flex items-center justify-between bg-amber-500/15 border border-amber-400/25 rounded-xl px-4 py-3">
+              <div class="flex items-center gap-2.5 text-white text-sm"><i class="fa-solid fa-heart-pulse text-amber-400 w-4"></i>Patient Urgency</div>
+              <span class="text-xs font-bold text-amber-300 bg-amber-500/20 px-2.5 py-1 rounded-full">Critical</span>
+            </div>
+            <div class="flex items-center justify-between bg-cyan-500/15 border border-cyan-400/25 rounded-xl px-4 py-3">
+              <div class="flex items-center gap-2.5 text-white text-sm"><i class="fa-solid fa-route text-cyan-400 w-4"></i>Safe Route</div>
+              <span class="text-xs font-bold text-cyan-300 bg-cyan-500/20 px-2.5 py-1 rounded-full">Available</span>
+            </div>
+            <div class="flex items-center justify-between bg-green-500/15 border border-green-400/25 rounded-xl px-4 py-3">
+              <div class="flex items-center gap-2.5 text-white text-sm"><i class="fa-solid fa-hospital text-green-400 w-4"></i>Nearest Facility</div>
+              <span class="text-xs font-bold text-green-300 bg-green-500/20 px-2.5 py-1 rounded-full">Open</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY IT MATTERS -->
+<section class="fm-section fm-section-alt">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <span class="fm-section-label" data-i18n="why.title">Why FloodMedic Matters</span>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="fm-card text-center">
+        <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-road-barrier text-red-600 text-lg"></i></div>
+        <p class="font-semibold text-sm" style="color:var(--text-1)" data-i18n="why.1">Flooded roads delay emergency care</p>
+      </div>
+      <div class="fm-card text-center">
+        <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-map-location-dot text-amber-600 text-lg"></i></div>
+        <p class="font-semibold text-sm" style="color:var(--text-1)" data-i18n="why.2">People do not know which route is safe</p>
+      </div>
+      <div class="fm-card text-center">
+        <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-walkie-talkie text-blue-600 text-lg"></i></div>
+        <p class="font-semibold text-sm" style="color:var(--text-1)" data-i18n="why.3">Officers need faster field reports</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="fm-section">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <span class="fm-section-label" data-i18n="mission.title">Mission Integration</span>
+      <h2 class="text-3xl font-bold mt-2" style="color:var(--text-1)">Three Pillars of Response</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="fm-card border-t-4 border-t-blue-600">
+        <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center mb-4"><i class="fa-solid fa-water text-blue-600"></i></div>
+        <h3 class="font-bold text-base mb-2" style="color:var(--text-1)" data-i18n="mission.earthcare">EarthCare</h3>
+        <p class="text-sm" style="color:var(--text-2)" data-i18n="mission.earthcare.desc">Flood risk, waterlogging, and hazard awareness</p>
+      </div>
+      <div class="fm-card border-t-4 border-t-red-500">
+        <div class="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center mb-4"><i class="fa-solid fa-heart-pulse text-red-600"></i></div>
+        <h3 class="font-bold text-base mb-2" style="color:var(--text-1)" data-i18n="mission.healthnet">HealthNet</h3>
+        <p class="text-sm" style="color:var(--text-2)" data-i18n="mission.healthnet.desc">Emergency triage and safe healthcare referral</p>
+      </div>
+      <div class="fm-card border-t-4 border-t-teal-500">
+        <div class="w-10 h-10 rounded-xl bg-teal-100 flex items-center justify-center mb-4"><i class="fa-solid fa-city text-teal-600"></i></div>
+        <h3 class="font-bold text-base mb-2" style="color:var(--text-1)" data-i18n="mission.smartcity">SmartCity</h3>
+        <p class="text-sm" style="color:var(--text-2)" data-i18n="mission.smartcity.desc">Hazard-aware routing and response dashboard</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="fm-section fm-section-alt">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <span class="fm-section-label" data-i18n="how.title">How It Works</span>
+      <h2 class="text-3xl font-bold mt-2" style="color:var(--text-1)">Three Simple Steps</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center mx-auto mb-5 text-white font-black text-2xl shadow-lg">1</div>
+        <p class="font-semibold" style="color:var(--text-1)" data-i18n="how.1">Citizen enters location and health need</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl bg-amber-500 flex items-center justify-center mx-auto mb-5 text-white font-black text-2xl shadow-lg">2</div>
+        <p class="font-semibold" style="color:var(--text-1)" data-i18n="how.2">System checks flood and road reports</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl bg-green-600 flex items-center justify-center mx-auto mb-5 text-white font-black text-2xl shadow-lg">3</div>
+        <p class="font-semibold" style="color:var(--text-1)" data-i18n="how.3">App recommends safest reachable care point</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USERS -->
+<section class="fm-section">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+    <span class="fm-section-label" data-i18n="users.title">Built for Three Users</span>
+    <div class="grid grid-cols-3 gap-6 mt-8 max-w-xl mx-auto">
+      <div class="fm-card p-5 text-center">
+        <i class="fa-solid fa-person text-blue-600 text-2xl mb-3"></i>
+        <div class="font-bold text-sm" style="color:var(--text-1)" data-i18n="users.citizen">Citizens</div>
+      </div>
+      <div class="fm-card p-5 text-center">
+        <i class="fa-solid fa-truck-medical text-red-600 text-2xl mb-3"></i>
+        <div class="font-bold text-sm" style="color:var(--text-1)" data-i18n="users.responder">Responders</div>
+      </div>
+      <div class="fm-card p-5 text-center">
+        <i class="fa-solid fa-building-columns text-teal-600 text-2xl mb-3"></i>
+        <div class="font-bold text-sm" style="color:var(--text-1)" data-i18n="users.officer">City Officers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% block title %}Report Incident — FloodMedic{% endblock %}
+{% block content %}
+
+<div class="fm-page-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center gap-2 text-xs mb-3" style="color:var(--text-3)">
+      <a href="{{ url_for('index') }}" class="hover:underline" style="color:var(--text-2)">Home</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.6rem;"></i>
+      <span data-i18n="nav.report">Report Incident</span>
+    </div>
+    <h1 class="text-2xl md:text-3xl font-bold mb-2" style="color:var(--text-1)" data-i18n="report.title">Report Flooded or Blocked Road</h1>
+    <p class="text-sm max-w-xl" style="color:var(--text-2)" data-i18n="report.subtitle">Submitted reports help update safe-route calculations in real time.</p>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+  <div class="grid lg:grid-cols-[1fr_340px] gap-8 items-start">
+
+    <!-- REPORT FORM -->
+    <div class="fm-card">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center flex-shrink-0">
+          <i class="fa-solid fa-triangle-exclamation text-red-600"></i>
+        </div>
+        <div>
+          <div class="font-bold" style="color:var(--text-1)">Incident Details</div>
+          <div class="text-xs" style="color:var(--text-2)">Report flooded, risky, or blocked roads</div>
+        </div>
+      </div>
+      <hr style="border-color:var(--border);margin-bottom:1.5rem;">
+
+      <form id="reportForm" class="space-y-4">
+
+        <!-- Road name -->
+        <div>
+          <label class="fm-label" for="roadName" data-i18n="report.form.road">Road or Area Name</label>
+          <input type="text" id="roadName" name="road_name" class="fm-input" placeholder="e.g. Green Road, Mirpur Section 10"/>
+        </div>
+
+        <!-- Division + District -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="fm-label" for="divisionSelect" data-i18n="report.form.division">Division</label>
+            <select id="divisionSelect" name="division" class="fm-input" disabled>
+              <option value="" disabled selected data-i18n="sel.division">Select Division</option>
+            </select>
+          </div>
+          <div>
+            <label class="fm-label" for="districtSelect" data-i18n="report.form.district">District</label>
+            <select id="districtSelect" name="district" class="fm-input" disabled>
+              <option value="" disabled selected data-i18n="sel.district">Select District</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Upazila + Thana -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="fm-label" for="upazilaSelect" data-i18n="report.form.upazila">Upazila</label>
+            <select id="upazilaSelect" name="upazila" class="fm-input" disabled>
+              <option value="" disabled selected data-i18n="sel.upazila">Select Upazila</option>
+            </select>
+          </div>
+          <div>
+            <label class="fm-label" for="thanaSelect" data-i18n="report.form.thana">Thana</label>
+            <select id="thanaSelect" name="thana" class="fm-input" disabled>
+              <option value="" disabled selected data-i18n="sel.thana">Select Thana</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Water level + Road status -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="fm-label" for="waterLevel" data-i18n="report.form.water">Water Level</label>
+            <select id="waterLevel" name="water_level" class="fm-input">
+              <option value="" disabled selected data-i18n="sel.water">Select water level</option>
+              <option value="low"    data-i18n="opt.low">Low</option>
+              <option value="medium" data-i18n="opt.medium">Medium</option>
+              <option value="high"   data-i18n="opt.high">High</option>
+            </select>
+          </div>
+          <div>
+            <label class="fm-label" for="roadStatus" data-i18n="report.form.status">Road Status</label>
+            <select id="roadStatus" name="road_status" class="fm-input">
+              <option value="" disabled selected data-i18n="sel.status">Select road status</option>
+              <option value="passable" data-i18n="opt.passable">Passable</option>
+              <option value="risky"    data-i18n="opt.risky">Risky</option>
+              <option value="blocked"  data-i18n="opt.blocked">Blocked</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Location text + button -->
+        <div>
+          <label class="fm-label" for="locationText" data-i18n="report.form.location">Location (text)</label>
+          <div class="flex gap-2">
+            <input type="text" id="locationText" name="location_text" class="fm-input" placeholder="GPS or street address"/>
+            <button type="button" id="locBtn" class="fm-btn fm-btn-outline flex-shrink-0 fm-btn-sm whitespace-nowrap">
+              <i class="fa-solid fa-location-crosshairs"></i>
+              <span data-i18n="report.form.loc_btn">Use Current Location</span>
+            </button>
+          </div>
+          <div id="locationMsg"></div>
+        </div>
+
+        <!-- Lat / Lng -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="fm-label" for="latField" data-i18n="report.form.lat">Latitude</label>
+            <input type="text" id="latField" name="latitude" class="fm-input" placeholder="e.g. 23.810331" readonly/>
+          </div>
+          <div>
+            <label class="fm-label" for="lngField" data-i18n="report.form.lng">Longitude</label>
+            <input type="text" id="lngField" name="longitude" class="fm-input" placeholder="e.g. 90.412521" readonly/>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div>
+          <label class="fm-label" for="reportNote" data-i18n="report.form.note">Short Note (optional)</label>
+          <textarea id="reportNote" name="note" class="fm-input" placeholder="Describe the situation briefly"></textarea>
+        </div>
+
+        <hr style="border-color:var(--border);">
+        <button type="submit" id="submitReportBtn" class="fm-btn fm-btn-danger fm-btn-full py-3.5">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span data-i18n="report.form.submit">Submit Report</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="space-y-4">
+
+      <!-- Priority preview -->
+      <div class="fm-card">
+        <h3 class="font-bold text-sm mb-3" style="color:var(--text-1)" data-i18n="report.priority.title">Report Priority Preview</h3>
+        <div id="priorityPreview" class="bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center gap-3">
+          <i class="fa-solid fa-circle-check text-gray-400 text-lg flex-shrink-0"></i>
+          <div class="font-semibold text-sm text-gray-500" data-i18n="priority.low">Low Priority</div>
+        </div>
+      </div>
+
+      <!-- Why it matters -->
+      <div class="fm-card" style="background:var(--primary);border-color:var(--primary);">
+        <h3 class="font-bold text-base text-white mb-1 flex items-center gap-2">
+          <i class="fa-solid fa-circle-info text-sm"></i>
+          <span data-i18n="report.why.title">Why This Report Matters</span>
+        </h3>
+        <p class="text-white/60 text-xs mb-5">Every report strengthens the emergency response capacity.</p>
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i class="fa-solid fa-shield-halved text-white text-xs"></i>
+            </div>
+            <p class="text-white/75 text-xs leading-relaxed" data-i18n="report.why.1">Helps citizens avoid dangerous roads</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i class="fa-solid fa-truck-medical text-white text-xs"></i>
+            </div>
+            <p class="text-white/75 text-xs leading-relaxed" data-i18n="report.why.2">Helps responders verify flooded areas</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i class="fa-solid fa-route text-white text-xs"></i>
+            </div>
+            <p class="text-white/75 text-xs leading-relaxed" data-i18n="report.why.3">Helps officers update safe healthcare routes</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy -->
+      <div class="fm-card py-3.5 px-5">
+        <p class="text-xs flex items-start gap-2" style="color:var(--text-2)">
+          <i class="fa-solid fa-lock mt-0.5 flex-shrink-0" style="color:var(--text-3)"></i>
+          Location data is used only for emergency response purposes and is not shared with third parties.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block title %}Citizen Portal — FloodMedic{% endblock %}
+{% block content %}
+
+<div class="fm-page-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center gap-2 text-xs mb-3" style="color:var(--text-3)">
+      <a href="{{ url_for('index') }}" class="hover:underline" style="color:var(--text-2)">Home</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.6rem;"></i>
+      <span data-i18n="nav.citizen">Citizen Portal</span>
+    </div>
+    <h1 class="text-2xl md:text-3xl font-bold mb-2" style="color:var(--text-1)" data-i18n="citizen.title">Find Safe Route to Care</h1>
+    <p class="text-sm max-w-xl" style="color:var(--text-2)" data-i18n="citizen.subtitle">Enter your details. FloodMedic will find the safest accessible path to medical care.</p>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+  <div class="grid lg:grid-cols-[420px_1fr] gap-8 items-start">
+
+    <!-- FORM CARD -->
+    <div class="fm-card">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center flex-shrink-0">
+          <i class="fa-solid fa-person-walking text-blue-700"></i>
+        </div>
+        <div>
+          <div class="font-bold" style="color:var(--text-1)" data-i18n="citizen.title">Find Safe Route to Care</div>
+          <div class="text-xs" style="color:var(--text-2)">Fill all fields for best results</div>
+        </div>
+      </div>
+      <hr style="border-color:var(--border);margin-bottom:1.5rem;">
+
+      <form id="routeForm" class="space-y-5">
+        <div>
+          <label class="fm-label" for="startLocation" data-i18n="citizen.form.location">Starting Location</label>
+          <input type="text" id="startLocation" name="start_location" class="fm-input" data-i18n-ph="citizen.form.location" placeholder="Starting Location"/>
+        </div>
+
+        <div>
+          <label class="fm-label" for="healthProblem" data-i18n="citizen.form.health">Health Problem</label>
+          <select id="healthProblem" name="health_problem" class="fm-input">
+            <option value="" disabled selected data-i18n="sel.health">Select health problem</option>
+            <option value="diarrhoea" data-i18n="health.diarrhoea">Diarrhoea</option>
+            <option value="injury"    data-i18n="health.injury">Injury</option>
+            <option value="pregnancy" data-i18n="health.pregnancy">Pregnancy Emergency</option>
+            <option value="snakebite" data-i18n="health.snakebite">Snakebite</option>
+            <option value="fever"     data-i18n="health.fever">Fever</option>
+            <option value="breathing" data-i18n="health.breathing">Breathing Problem</option>
+            <option value="medicine"  data-i18n="health.medicine">Medicine Needed</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="fm-label" for="patientType" data-i18n="citizen.form.patient">Patient Type</label>
+          <select id="patientType" name="patient_type" class="fm-input">
+            <option value="" disabled selected data-i18n="sel.patient">Select patient type</option>
+            <option value="adult"    data-i18n="patient.adult">Adult</option>
+            <option value="child"    data-i18n="patient.child">Child</option>
+            <option value="pregnant" data-i18n="patient.pregnant">Pregnant Woman</option>
+            <option value="elderly"  data-i18n="patient.elderly">Elderly Person</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="fm-label" for="destination" data-i18n="citizen.form.destination">Destination Preference</label>
+          <select id="destination" name="destination" class="fm-input">
+            <option value="" disabled selected data-i18n="sel.destination">Select destination</option>
+            <option value="nearest_hospital" data-i18n="dest.hospital">Nearest Hospital</option>
+            <option value="nearest_clinic"   data-i18n="dest.clinic">Nearest Clinic</option>
+            <option value="nearest_shelter"  data-i18n="dest.shelter">Nearest Shelter</option>
+            <option value="emergency_only"   data-i18n="dest.emergency">Emergency Care Only</option>
+          </select>
+        </div>
+
+        <hr style="border-color:var(--border);">
+        <button type="submit" id="findRouteBtn" class="fm-btn fm-btn-primary fm-btn-full py-3.5">
+          <i class="fa-solid fa-route"></i>
+          <span data-i18n="citizen.form.submit">Find Safe Route</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- MAP PANEL -->
+    <div>
+      <div class="fm-map-panel">
+        <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 500 420" preserveAspectRatio="none">
+          <path d="M80 340 Q180 160 280 220 Q370 280 420 80" stroke="#0891b2" stroke-width="3" fill="none" stroke-dasharray="12 7"/>
+          <circle cx="80"  cy="340" r="7" fill="#dc2626"/>
+          <circle cx="420" cy="80"  r="7" fill="#0891b2"/>
+        </svg>
+        <div class="fm-map-float absolute top-4 left-4">
+          <div class="text-xs font-semibold" style="color:var(--text-2)" data-i18n="citizen.map.title">Route Status</div>
+          <div class="text-sm font-bold text-cyan-600 flex items-center gap-1.5 mt-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"></span>Safer route found
+          </div>
+        </div>
+        <div class="fm-map-float absolute top-4 right-4">
+          <div class="text-xs font-semibold" style="color:var(--text-2)">Flood Risk</div>
+          <div class="text-sm font-bold text-amber-600 mt-0.5" data-i18n="opt.medium">Medium</div>
+        </div>
+        <i class="fa-solid fa-map-location-dot text-5xl mb-4" style="color:var(--text-3)"></i>
+        <div class="font-semibold mb-1" style="color:var(--text-2)" data-i18n="citizen.map.title">Route Preview</div>
+        <p class="text-sm max-w-48" style="color:var(--text-3)" data-i18n="citizen.map.desc">Map and route will appear here after submitting</p>
+        <div class="fm-map-float absolute bottom-4 left-4">
+          <div class="text-xs font-semibold" style="color:var(--text-2)">Facility</div>
+          <div class="text-sm font-bold text-green-600 flex items-center gap-1.5 mt-0.5">
+            <i class="fa-solid fa-hospital text-xs"></i>Open
+          </div>
+        </div>
+      </div>
+
+      <div class="fm-card mt-4 py-3.5 px-5">
+        <p class="text-xs flex items-start gap-2" style="color:var(--text-2)">
+          <i class="fa-solid fa-circle-info mt-0.5 flex-shrink-0" style="color:var(--accent)"></i>
+          Routes are calculated from live flood reports submitted by citizens and verified by field officers.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/route.js') }}"></script>{% endblock %}

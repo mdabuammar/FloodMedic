@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% block title %}City Dashboard — FloodMedic{% endblock %}
+{% block content %}
+
+<div class="fm-page-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-start justify-between flex-wrap gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs mb-3" style="color:var(--text-3)">
+          <a href="{{ url_for('index') }}" class="hover:underline" style="color:var(--text-2)">Home</a>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.6rem;"></i>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold mb-2" style="color:var(--text-1)" data-i18n="dash.title">City Response Dashboard</h1>
+        <p class="text-sm" style="color:var(--text-2)" data-i18n="dash.subtitle">Live summary of flood conditions, health incidents, and emergency routes.</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs px-4 py-2 rounded-full border" style="color:var(--accent);border-color:var(--accent);background:transparent;">
+        <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+        <span data-i18n="status.operational">System Operational</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+
+  <!-- STAT CARDS -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="fm-stat-card">
+      <div class="flex items-start justify-between mb-3">
+        <div class="w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center"><i class="fa-solid fa-flag text-blue-700 text-sm"></i></div>
+        <span class="text-xs font-semibold text-green-600">+12 today</span>
+      </div>
+      <div class="text-3xl font-black mb-1" style="color:var(--text-1)">142</div>
+      <div class="text-xs font-semibold uppercase tracking-wide" style="color:var(--text-3)" data-i18n="dash.stat.reports">Total Reports</div>
+    </div>
+    <div class="fm-stat-card">
+      <div class="flex items-start justify-between mb-3">
+        <div class="w-9 h-9 rounded-xl bg-red-100 flex items-center justify-center"><i class="fa-solid fa-road-barrier text-red-600 text-sm"></i></div>
+        <span class="text-xs font-semibold text-red-600">Critical</span>
+      </div>
+      <div class="text-3xl font-black mb-1" style="color:var(--text-1)">28</div>
+      <div class="text-xs font-semibold uppercase tracking-wide" style="color:var(--text-3)" data-i18n="dash.stat.blocked">Blocked Roads</div>
+    </div>
+    <div class="fm-stat-card">
+      <div class="flex items-start justify-between mb-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center"><i class="fa-solid fa-user-injured text-amber-600 text-sm"></i></div>
+        <span class="text-xs font-semibold text-amber-600">Urgent</span>
+      </div>
+      <div class="text-3xl font-black mb-1" style="color:var(--text-1)">14</div>
+      <div class="text-xs font-semibold uppercase tracking-wide" style="color:var(--text-3)" data-i18n="dash.stat.patients">High Risk Patients</div>
+    </div>
+    <div class="fm-stat-card">
+      <div class="flex items-start justify-between mb-3">
+        <div class="w-9 h-9 rounded-xl bg-teal-100 flex items-center justify-center"><i class="fa-solid fa-route text-teal-600 text-sm"></i></div>
+        <span class="text-xs font-semibold text-teal-600">Active</span>
+      </div>
+      <div class="text-3xl font-black mb-1" style="color:var(--text-1)">37</div>
+      <div class="text-xs font-semibold uppercase tracking-wide" style="color:var(--text-3)" data-i18n="dash.stat.routes">Active Safe Routes</div>
+    </div>
+  </div>
+
+  <!-- TABLE + PRIORITY -->
+  <div class="grid lg:grid-cols-[1fr_300px] gap-6">
+
+    <!-- Reports table -->
+    <div class="fm-card p-0 overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid var(--border)">
+        <h2 class="font-bold text-base flex items-center gap-2" style="color:var(--text-1)">
+          <i class="fa-solid fa-table-list" style="color:var(--accent)"></i>
+          <span data-i18n="dash.incident">Incident Overview</span>
+        </h2>
+        <span class="fm-badge fm-badge-blue flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>Live
+        </span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="fm-table">
+          <thead><tr>
+            <th>Area / Road</th><th>Water</th><th>Status</th><th>Priority</th><th>Action</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="font-medium">Green Road, Dhanmondi</td><td><span class="fm-badge fm-badge-red" data-i18n="opt.high">High</span></td><td><span class="fm-badge fm-badge-red" data-i18n="opt.blocked">Blocked</span></td><td><span class="fm-badge fm-badge-red">Critical</span></td><td><button class="text-xs font-medium" style="color:var(--accent)">View</button></td></tr>
+            <tr><td class="font-medium">Mirpur Section 10</td><td><span class="fm-badge fm-badge-amber" data-i18n="opt.medium">Medium</span></td><td><span class="fm-badge fm-badge-amber" data-i18n="opt.risky">Risky</span></td><td><span class="fm-badge fm-badge-amber">High</span></td><td><button class="text-xs font-medium" style="color:var(--accent)">View</button></td></tr>
+            <tr><td class="font-medium">Rayer Bazar Bridge</td><td><span class="fm-badge fm-badge-amber" data-i18n="opt.medium">Medium</span></td><td><span class="fm-badge fm-badge-amber" data-i18n="opt.risky">Risky</span></td><td><span class="fm-badge fm-badge-amber">High</span></td><td><button class="text-xs font-medium" style="color:var(--accent)">View</button></td></tr>
+            <tr><td class="font-medium">Jigatola Road</td><td><span class="fm-badge fm-badge-green" data-i18n="opt.low">Low</span></td><td><span class="fm-badge fm-badge-green" data-i18n="opt.passable">Passable</span></td><td><span class="fm-badge fm-badge-gray">Normal</span></td><td><button class="text-xs font-medium" style="color:var(--accent)">View</button></td></tr>
+            <tr><td class="font-medium">Bashundhara Gate 2</td><td><span class="fm-badge fm-badge-red" data-i18n="opt.high">High</span></td><td><span class="fm-badge fm-badge-red" data-i18n="opt.blocked">Blocked</span></td><td><span class="fm-badge fm-badge-red">Critical</span></td><td><button class="text-xs font-medium" style="color:var(--accent)">View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Priority actions -->
+    <div class="fm-card">
+      <h2 class="font-bold text-base mb-1 flex items-center gap-2" style="color:var(--text-1)">
+        <i class="fa-solid fa-bolt text-amber-500 text-sm"></i>
+        <span data-i18n="dash.priority">Priority Actions</span>
+      </h2>
+      <p class="text-xs mb-5" style="color:var(--text-3)">Requires immediate attention</p>
+      <div class="space-y-1">
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors" style="--tw-bg-opacity:1">
+          <div class="w-2 h-2 rounded-full bg-red-500 flex-shrink-0 mt-1.5"></div>
+          <div><div class="text-sm font-medium" style="color:var(--text-1)">Clear blocked road near hospital</div><div class="text-xs mt-0.5" style="color:var(--text-3)">Green Road — Critical</div></div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors">
+          <div class="w-2 h-2 rounded-full bg-amber-500 flex-shrink-0 mt-1.5"></div>
+          <div><div class="text-sm font-medium" style="color:var(--text-1)">Verify high water report</div><div class="text-xs mt-0.5" style="color:var(--text-3)">Bashundhara Gate 2 — Unverified</div></div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors">
+          <div class="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0 mt-1.5"></div>
+          <div><div class="text-sm font-medium" style="color:var(--text-1)">Send responder to risky area</div><div class="text-xs mt-0.5" style="color:var(--text-3)">Mirpur Section 10 — Pending</div></div>
+        </div>
+        <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors">
+          <div class="w-2 h-2 rounded-full bg-amber-500 flex-shrink-0 mt-1.5"></div>
+          <div><div class="text-sm font-medium" style="color:var(--text-1)">Coordinate ambulance with DGHS</div><div class="text-xs mt-0.5" style="color:var(--text-3)">14 patients awaiting transport</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND MAP + SYSTEM STATUS -->
+  <div class="grid lg:grid-cols-[1fr_280px] gap-6">
+
+    <!-- Map placeholder -->
+    <div class="fm-card p-0 overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid var(--border)">
+        <h2 class="font-bold text-base flex items-center gap-2" style="color:var(--text-1)">
+          <i class="fa-solid fa-map" style="color:var(--accent)"></i>
+          <span data-i18n="dash.map">Command Map</span>
+        </h2>
+        <span class="text-xs" style="color:var(--text-3)">Flood zones &amp; route overlay</span>
+      </div>
+      <div class="relative" style="height:220px;background:var(--surface-alt);">
+        <div class="absolute top-6 left-8 bg-red-100 border border-red-200 rounded-xl px-4 py-2.5 text-xs font-bold text-red-700">Zone A — High</div>
+        <div class="absolute top-10 right-12 bg-amber-100 border border-amber-200 rounded-xl px-3 py-2 text-xs font-bold text-amber-700">Zone B — Med</div>
+        <svg class="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 500 220" preserveAspectRatio="none">
+          <path d="M60 180 Q150 80 260 120 Q360 160 440 40" stroke="#0891b2" stroke-width="2.5" fill="none" stroke-dasharray="10 6"/>
+          <circle cx="60" cy="180" r="5" fill="#dc2626"/>
+          <circle cx="440" cy="40" r="5" fill="#0891b2"/>
+        </svg>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="text-center"><i class="fa-solid fa-map-location-dot text-4xl mb-2" style="color:var(--text-3)"></i><p class="text-xs" style="color:var(--text-3)">Interactive map will load here</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- System status -->
+    <div class="fm-card">
+      <h2 class="font-bold text-base mb-5 flex items-center gap-2" style="color:var(--text-1)">
+        <i class="fa-solid fa-server" style="color:var(--accent)"></i>
+        <span data-i18n="dash.system">System Status</span>
+      </h2>
+      <div class="space-y-0">
+        <div class="flex items-center justify-between py-3" style="border-bottom:1px solid var(--border)"><span class="text-sm" style="color:var(--text-2)">FFWC Data</span><span class="flex items-center gap-1.5 text-xs font-semibold text-green-600"><span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>Connected</span></div>
+        <div class="flex items-center justify-between py-3" style="border-bottom:1px solid var(--border)"><span class="text-sm" style="color:var(--text-2)">NASA Rainfall</span><span class="flex items-center gap-1.5 text-xs font-semibold text-green-600"><span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>Active</span></div>
+        <div class="flex items-center justify-between py-3" style="border-bottom:1px solid var(--border)"><span class="text-sm" style="color:var(--text-2)">Health Registry</span><span class="flex items-center gap-1.5 text-xs font-semibold text-green-600"><span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>Synced</span></div>
+        <div class="flex items-center justify-between py-3"><span class="text-sm" style="color:var(--text-2)">Routing Engine</span><span class="flex items-center gap-1.5 text-xs font-semibold" style="color:var(--accent)"><span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:var(--accent)"></span>Online</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
