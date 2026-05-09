@@ -27,6 +27,10 @@ def report():
 def dashboard():
     return render_template('dashboard.html')
 
+@app.route('/offline-reports')
+def offline_reports():
+    return render_template('offline_reports.html')
+
 # ── Location API ──────────────────────────────────────────
 @app.route('/api/divisions')
 def api_divisions():

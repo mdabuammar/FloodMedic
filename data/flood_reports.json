@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "report_id": "test-1",
+    "road_area_name": "Green Road, Dhanmondi",
+    "water_level": "High",
+    "road_status": "Blocked",
+    "priority": "High",
+    "note": "Fully flooded, vehicles cannot pass",
+    "created_at": "2026-05-09T10:00:00Z",
+    "latitude": 23.7431,
+    "longitude": 90.3842
+  },
+  {
+    "report_id": "test-2",
+    "road_area_name": "Mirpur Section 10",
+    "water_level": "Medium",
+    "road_status": "Risky",
+    "priority": "Medium",
+    "note": "Water entering engines, risky for cars",
+    "created_at": "2026-05-09T11:00:00Z",
+    "latitude": 23.8060,
+    "longitude": 90.3680
+  },
+  {
+    "report_id": "test-3",
+    "road_area_name": "Jigatola Road",
+    "water_level": "Low",
+    "road_status": "Passable",
+    "priority": "Low",
+    "note": "A bit of water but safe to drive",
+    "created_at": "2026-05-09T12:00:00Z",
+    "latitude": 23.7371,
+    "longitude": 90.3732
+  }
+]

@@ -92,6 +92,12 @@
           </div>
         </div>
 
+        <!-- Map -->
+        <div>
+          <label class="fm-label" data-i18n="report.form.map">Select Location on Map</label>
+          <div id="reportMap" class="w-full rounded-xl border z-0" style="height: 300px; border-color: var(--border); background: var(--surface-alt);"></div>
+        </div>
+
         <!-- Location text + button -->
         <div>
           <label class="fm-label" for="locationText" data-i18n="report.form.location">Location (text)</label>
@@ -102,7 +108,7 @@
               <span data-i18n="report.form.loc_btn">Use Current Location</span>
             </button>
           </div>
-          <div id="locationMsg"></div>
+          <div id="locationMsg" class="text-xs font-semibold mt-2 hidden"></div>
         </div>
 
         <!-- Lat / Lng -->
@@ -122,6 +128,8 @@
           <label class="fm-label" for="reportNote" data-i18n="report.form.note">Short Note (optional)</label>
           <textarea id="reportNote" name="note" class="fm-input" placeholder="Describe the situation briefly"></textarea>
         </div>
+
+        <div id="formMsg" class="hidden rounded-lg p-3 text-sm font-semibold mt-4"></div>
 
         <hr style="border-color:var(--border);">
         <button type="submit" id="submitReportBtn" class="fm-btn fm-btn-danger fm-btn-full py-3.5">

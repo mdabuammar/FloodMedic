@@ -1,1 +1,87 @@
-[]
+[
+  {
+    "route_id": "route_1",
+    "name": "Mirpur to Dhaka Medical College Hospital (Safe Route)",
+    "start_area": "Mirpur",
+    "destination": "Dhaka Medical College Hospital",
+    "facility_name": "Dhaka Medical College Hospital",
+    "distance_km": 8.2,
+    "estimated_time_min": 32,
+    "flood_risk": "Low",
+    "flooded_segments": 0,
+    "blocked_segments": 0,
+    "coordinates": [
+      [23.8060, 90.3680],
+      [23.7800, 90.3800],
+      [23.7256, 90.3978]
+    ]
+  },
+  {
+    "route_id": "route_2",
+    "name": "Uttara to Kurmitola General Hospital",
+    "start_area": "Uttara",
+    "destination": "Kurmitola General Hospital",
+    "facility_name": "Kurmitola General Hospital",
+    "distance_km": 6.0,
+    "estimated_time_min": 18,
+    "flood_risk": "Low",
+    "flooded_segments": 0,
+    "blocked_segments": 0,
+    "coordinates": [
+      [23.8759, 90.3983],
+      [23.8400, 90.4050],
+      [23.8223, 90.4098]
+    ]
+  },
+  {
+    "route_id": "route_3",
+    "name": "Mohammadpur to Shaheed Suhrawardy Hospital (Risky)",
+    "start_area": "Mohammadpur",
+    "destination": "Shaheed Suhrawardy Medical College Hospital",
+    "facility_name": "Shaheed Suhrawardy Medical College Hospital",
+    "distance_km": 3.5,
+    "estimated_time_min": 25,
+    "flood_risk": "Medium",
+    "flooded_segments": 1,
+    "blocked_segments": 0,
+    "coordinates": [
+      [23.7658, 90.3584],
+      [23.7680, 90.3650],
+      [23.7695, 90.3746]
+    ]
+  },
+  {
+    "route_id": "route_4",
+    "name": "Jatrabari to Mugda Medical College Hospital (Blocked)",
+    "start_area": "Jatrabari",
+    "destination": "Mugda Medical College Hospital",
+    "facility_name": "Mugda Medical College Hospital",
+    "distance_km": 4.8,
+    "estimated_time_min": 45,
+    "flood_risk": "High",
+    "flooded_segments": 2,
+    "blocked_segments": 1,
+    "coordinates": [
+      [23.7104, 90.4326],
+      [23.7200, 90.4350],
+      [23.7333, 90.4304]
+    ]
+  },
+  {
+    "route_id": "route_5",
+    "name": "Dhanmondi to Dhaka Medical College Hospital",
+    "start_area": "Dhanmondi",
+    "destination": "Dhaka Medical College Hospital",
+    "facility_name": "Dhaka Medical College Hospital",
+    "distance_km": 4.2,
+    "estimated_time_min": 22,
+    "flood_risk": "Low",
+    "flooded_segments": 0,
+    "blocked_segments": 0,
+    "coordinates": [
+      [23.7431, 90.3842],
+      [23.7350, 90.3900],
+      [23.7256, 90.3978]
+    ]
+  }
+]

@@ -354,3 +354,30 @@ html.dark #locationMsg.error   { background: rgba(220,38,38,0.15);  color: #fca5
 .text-muted { color: var(--text-2); }
 .text-color { color: var(--text-1); }
 .border-color { border-color: var(--border); }
+
+/* ── Leaflet Map Styles ────────────────────────────────── */
+.leaflet-container {
+  font-family: var(--font-family) !important;
+  z-index: 1; /* Keep map below navbar z-50 */
+}
+
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: var(--surface) !important;
+  color: var(--text-1) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.dark .leaflet-popup-content-wrapper, .dark .leaflet-popup-tip {
+  background: var(--surface) !important;
+  color: var(--text-1) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+.dark .leaflet-tile {
+  filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7);
+}
+
+.custom-div-icon {
+  background: transparent;
+  border: none;
+}

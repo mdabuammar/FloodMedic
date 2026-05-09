@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
 </head>
 <body>
@@ -34,6 +35,7 @@
         <a href="{{ url_for('citizen') }}"   class="fm-nav-link {% if request.endpoint=='citizen'   %}active{% endif %}"><i class="fa-solid fa-person-walking text-xs"></i><span data-i18n="nav.citizen">Citizen Portal</span></a>
         <a href="{{ url_for('report') }}"    class="fm-nav-link {% if request.endpoint=='report'    %}active{% endif %}"><i class="fa-solid fa-triangle-exclamation text-xs"></i><span data-i18n="nav.report">Report Incident</span></a>
         <a href="{{ url_for('dashboard') }}" class="fm-nav-link {% if request.endpoint=='dashboard' %}active{% endif %}"><i class="fa-solid fa-chart-bar text-xs"></i><span data-i18n="nav.dashboard">Dashboard</span></a>
+        <a href="{{ url_for('offline_reports') }}" class="fm-nav-link {% if request.endpoint=='offline_reports' %}active{% endif %}"><i class="fa-solid fa-wifi text-xs opacity-50"></i><span data-i18n="nav.offline">Offline Reports</span></a>
       </div>
 
       <!-- Right controls -->
@@ -58,6 +60,7 @@
         <a href="{{ url_for('citizen') }}"   class="fm-nav-link {% if request.endpoint=='citizen'   %}active{% endif %}"><i class="fa-solid fa-person-walking w-4"></i><span data-i18n="nav.citizen">Citizen Portal</span></a>
         <a href="{{ url_for('report') }}"    class="fm-nav-link {% if request.endpoint=='report'    %}active{% endif %}"><i class="fa-solid fa-triangle-exclamation w-4"></i><span data-i18n="nav.report">Report Incident</span></a>
         <a href="{{ url_for('dashboard') }}" class="fm-nav-link {% if request.endpoint=='dashboard' %}active{% endif %}"><i class="fa-solid fa-chart-bar w-4"></i><span data-i18n="nav.dashboard">Dashboard</span></a>
+        <a href="{{ url_for('offline_reports') }}" class="fm-nav-link {% if request.endpoint=='offline_reports' %}active{% endif %}"><i class="fa-solid fa-wifi w-4 opacity-50"></i><span data-i18n="nav.offline">Offline Reports</span></a>
       </div>
     </div>
   </div>
@@ -78,9 +81,12 @@
       <span data-i18n="status.operational">System Operational</span>
     </div>
   </div>
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="{{ url_for('static', filename='js/route.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+  {% block scripts %}{% endblock %}
 </footer>
-
-<script src="{{ url_for('static', filename='js/main.js') }}"></script>
-{% block scripts %}{% endblock %}
 </body>
 </html>

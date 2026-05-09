@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "name": "Dhaka Medical College Hospital",
+    "type": "Government Hospital",
+    "lat": 23.7256,
+    "lng": 90.3978,
+    "status": "Open"
+  },
+  {
+    "name": "Mugda Medical College Hospital",
+    "type": "Government Hospital",
+    "lat": 23.7333,
+    "lng": 90.4304,
+    "status": "Open"
+  },
+  {
+    "name": "Kurmitola General Hospital",
+    "type": "Government Hospital",
+    "lat": 23.8223,
+    "lng": 90.4098,
+    "status": "Open"
+  },
+  {
+    "name": "Shaheed Suhrawardy Medical College Hospital",
+    "type": "Government Hospital",
+    "lat": 23.7695,
+    "lng": 90.3746,
+    "status": "Open"
+  }
+]

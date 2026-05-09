@@ -4,7 +4,7 @@
 const i18n = {
   en: {
     'nav.home':'Home','nav.citizen':'Citizen Portal','nav.report':'Report Incident',
-    'nav.dashboard':'Dashboard','nav.lang.switch':'বাংলা','nav.theme.on':'Dark Mode','nav.theme.off':'Light Mode',
+    'nav.dashboard':'Dashboard','nav.offline':'Offline Reports','nav.lang.switch':'বাংলা','nav.theme.on':'Dark Mode','nav.theme.off':'Light Mode',
     'hero.badge':'Bangladesh Flood Emergency Response — MVP',
     'hero.h1.1':'Flood','hero.h1.2':'Medic',
     'hero.tagline':'Safe routes to healthcare during floods',
@@ -28,7 +28,7 @@ const i18n = {
     'citizen.subtitle':'Enter your details. FloodMedic will find the safest accessible path to medical care.',
     'citizen.form.location':'Starting Location','citizen.form.health':'Health Problem',
     'citizen.form.patient':'Patient Type','citizen.form.destination':'Destination Preference',
-    'citizen.form.submit':'Find Safe Route',
+    'citizen.form.submit':'Calculate Safe Route',
     'citizen.map.title':'Route Preview','citizen.map.desc':'Map and route will appear here after submitting',
     'report.title':'Report Flooded or Blocked Road',
     'report.subtitle':'Submitted reports help update safe-route calculations in real time.',
@@ -47,8 +47,8 @@ const i18n = {
     'dash.title':'City Response Dashboard',
     'dash.subtitle':'Live summary of flood conditions, health incidents, and emergency routes.',
     'dash.stat.reports':'Total Reports','dash.stat.blocked':'Blocked Roads',
-    'dash.stat.patients':'High Risk Patients','dash.stat.routes':'Active Safe Routes',
-    'dash.incident':'Incident Overview','dash.priority':'Priority Actions','dash.map':'Command Map',
+    'dash.stat.patients':'High Priority Reports','dash.stat.routes':'Risky Roads',
+    'dash.incident':'Recent Road Reports','dash.priority':'Priority Actions','dash.map':'Command Map',
     'dash.system':'System Status',
     'opt.low':'Low','opt.medium':'Medium','opt.high':'High',
     'opt.passable':'Passable','opt.risky':'Risky','opt.blocked':'Blocked',
@@ -67,10 +67,37 @@ const i18n = {
     'geo.error':'Could not get location. Please enter manually.',
     'footer.text':'Bangladesh Flood Emergency Response — Day 1 MVP — Built for public safety.',
     'status.operational':'System Operational',
+    'offline.title':'Offline Reports',
+    'offline.subtitle':'Reports saved locally while internet is unavailable.',
+    'offline.sync':'Sync Now',
+    'offline.list':'Pending Sync Queue',
+    'offline.location':'Location Details',
+    'offline.action':'Action',
+    'offline.empty':'No offline reports. Everything is synced!',
+    'offline.relay.title':'Offline Relay Network',
+    'offline.relay.desc':'If you have no internet but another responder does, you can pass reports to their device using QR codes.',
+    'offline.qr.title':'Scan to Relay',
+    'offline.qr.desc':'Scan this code with another device to transfer the report.',
+    'offline.btn.relay':'QR Relay',
+    'route.hazard':'Hazard-Aware Route',
+    'route.recommended':'Recommended Safe Route',
+    'route.comparison':'Route Comparison',
+    'route.score':'Safety Score',
+    'route.dest':'Destination Hospital',
+    'route.time':'Estimated Time',
+    'route.flooded_seg':'Flooded Segments',
+    'route.blocked_seg':'Blocked Segments',
+    'route.blocked_avoided':'Blocked Roads Avoided',
+    'route.status.rec':'Recommended',
+    'route.status.alt':'Alternative',
+    'route.status.avoid':'Avoid',
+    'dash.route.intel':'Safe Route Intelligence',
+    'report.warning.routing':'This report may affect safe healthcare routing.',
+    'route.explanation':'FloodMedic selected this route because it avoids blocked roads and provides safer access to the nearest available healthcare facility.'
   },
   bn: {
     'nav.home':'হোম','nav.citizen':'নাগরিক পোর্টাল','nav.report':'ঘটনা রিপোর্ট করুন',
-    'nav.dashboard':'ড্যাশবোর্ড','nav.lang.switch':'English','nav.theme.on':'ডার্ক মোড','nav.theme.off':'লাইট মোড',
+    'nav.dashboard':'ড্যাশবোর্ড','nav.offline':'অফলাইন রিপোর্ট','nav.lang.switch':'English','nav.theme.on':'ডার্ক মোড','nav.theme.off':'লাইট মোড',
     'hero.badge':'বাংলাদেশ বন্যা জরুরি সাড়া — এমভিপি',
     'hero.h1.1':'ফ্লাড','hero.h1.2':'মেডিক',
     'hero.tagline':'বন্যার সময় স্বাস্থ্যসেবায় পৌঁছানোর নিরাপদ পথ',
@@ -113,8 +140,8 @@ const i18n = {
     'dash.title':'সিটি রেসপন্স ড্যাশবোর্ড',
     'dash.subtitle':'বন্যার পরিস্থিতি, স্বাস্থ্য ঘটনা এবং জরুরি রুটের সারসংক্ষেপ।',
     'dash.stat.reports':'মোট রিপোর্ট','dash.stat.blocked':'বন্ধ রাস্তা',
-    'dash.stat.patients':'উচ্চ ঝুঁকির রোগী','dash.stat.routes':'সক্রিয় নিরাপদ পথ',
-    'dash.incident':'ঘটনার সারসংক্ষেপ','dash.priority':'অগ্রাধিকার কার্যক্রম',
+    'dash.stat.patients':'উচ্চ অগ্রাধিকার রিপোর্ট','dash.stat.routes':'ঝুঁকিপূর্ণ রাস্তা',
+    'dash.incident':'সাম্প্রতিক রাস্তার রিপোর্ট','dash.priority':'অগ্রাধিকার কার্যক্রম',
     'dash.map':'কমান্ড ম্যাপ','dash.system':'সিস্টেম স্ট্যাটাস',
     'opt.low':'কম','opt.medium':'মাঝারি','opt.high':'বেশি',
     'opt.passable':'চলাচলযোগ্য','opt.risky':'ঝুঁকিপূর্ণ','opt.blocked':'বন্ধ',
@@ -135,8 +162,37 @@ const i18n = {
     'geo.error':'অবস্থান পাওয়া যায়নি। অনুগ্রহ করে ম্যানুয়ালি দিন।',
     'footer.text':'বাংলাদেশ বন্যা জরুরি সাড়া — ডে ১ এমভিপি — জনসুরক্ষার জন্য তৈরি।',
     'status.operational':'সিস্টেম চালু আছে',
+    'offline.title':'অফলাইন রিপোর্ট',
+    'offline.subtitle':'ইন্টারনেট সংযোগ না থাকলে স্থানীয়ভাবে সংরক্ষিত রিপোর্ট।',
+    'offline.sync':'এখন সিঙ্ক করুন',
+    'offline.list':'পেন্ডিং সিঙ্ক তালিকা',
+    'offline.location':'অবস্থানের বিবরণ',
+    'offline.action':'অ্যাকশন',
+    'offline.empty':'কোনো অফলাইন রিপোর্ট নেই। সবকিছু সিঙ্ক করা হয়েছে!',
+    'offline.relay.title':'অফলাইন রিলে নেটওয়ার্ক',
+    'offline.relay.desc':'আপনার ইন্টারনেট না থাকলে অন্য উদ্ধারকর্মীর ডিভাইসে কিউআর কোড স্ক্যান করে রিপোর্ট পাঠাতে পারবেন।',
+    'offline.qr.title':'রিলে করার জন্য স্ক্যান করুন',
+    'offline.qr.desc':'রিপোর্ট স্থানান্তর করতে অন্য ডিভাইসের সাথে এই কোডটি স্ক্যান করুন।',
+    'offline.btn.relay':'কিউআর রিলে',
+    'route.hazard':'ঝুঁকিভিত্তিক পথ',
+    'route.recommended':'প্রস্তাবিত নিরাপদ পথ',
+    'route.comparison':'পথ তুলনা',
+    'route.score':'নিরাপত্তা স্কোর',
+    'route.dest':'গন্তব্য হাসপাতাল',
+    'route.time':'সম্ভাব্য সময়',
+    'route.flooded_seg':'প্লাবিত অংশ',
+    'route.blocked_seg':'বন্ধ অংশ',
+    'route.blocked_avoided':'বন্ধ রাস্তা এড়ানো হয়েছে',
+    'route.status.rec':'প্রস্তাবিত',
+    'route.status.alt':'বিকল্প',
+    'route.status.avoid':'এড়িয়ে চলুন',
+    'dash.route.intel':'নিরাপদ পথ বিশ্লেষণ',
+    'report.warning.routing':'এই রিপোর্ট নিরাপদ স্বাস্থ্যসেবা রুটিংকে প্রভাবিত করতে পারে।',
+    'route.explanation':'ফ্লাডমেডিক এই পথটি নির্বাচন করেছে কারণ এটি বন্ধ রাস্তা এড়িয়ে কাছের স্বাস্থ্যসেবায় নিরাপদভাবে পৌঁছাতে সাহায্য করে।'
   }
 };
+
+const API_BASE = 'http://127.0.0.1:5001/api';
 
 // ── State ─────────────────────────────────────────────────
 let currentLang  = localStorage.getItem('fm_lang')  || 'en';
@@ -174,22 +230,23 @@ function applyTranslations() {
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     el.placeholder = t(el.getAttribute('data-i18n-ph'));
   });
-  // Static select options
   document.querySelectorAll('option[data-i18n]').forEach(opt => {
     opt.textContent = t(opt.getAttribute('data-i18n'));
   });
+  updateDashboardTableLanguage();
 }
 
 function setLang(lang) {
   currentLang = lang;
   localStorage.setItem('fm_lang', lang);
   applyTranslations();
-  // Re-render dynamic dropdowns in current language
   const divSel = document.getElementById('divisionSelect');
   if (divSel && divSel.options.length > 1) {
     const cur = divSel.value;
     loadDivisions().then(() => { if (cur) divSel.value = cur; divSel.dispatchEvent(new Event('change')); });
   }
+  const btn = document.getElementById('langToggle');
+  if (btn) btn.textContent = t('nav.lang.switch');
 }
 
 // ── Mobile menu ───────────────────────────────────────────
@@ -208,7 +265,7 @@ function initMobileMenu() {
   }));
 }
 
-// ── Bangladesh location dropdowns ─────────────────────────
+// ── Dropdowns ─────────────────────────────────────────────
 function nameKey() { return currentLang === 'bn' ? 'name_bn' : 'name_en'; }
 
 function buildOption(item, placeholder) {
@@ -301,7 +358,7 @@ function initGeolocation() {
 
   btn.addEventListener('click', () => {
     if (!navigator.geolocation) {
-      showLocMsg(msg, t('geo.error'), 'error'); return;
+      showMsg(msg, t('geo.error'), 'error'); return;
     }
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
@@ -311,23 +368,23 @@ function initGeolocation() {
         if (lng) lng.value = pos.coords.longitude.toFixed(6);
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> <span data-i18n="report.form.loc_btn">' + t('report.form.loc_btn') + '</span>';
-        showLocMsg(msg, t('geo.success'), 'success');
+        showMsg(msg, t('geo.success'), 'success');
       },
       () => {
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> <span data-i18n="report.form.loc_btn">' + t('report.form.loc_btn') + '</span>';
-        showLocMsg(msg, t('geo.denied'), 'error');
+        showMsg(msg, t('geo.denied'), 'error');
       }
     );
   });
 }
 
-function showLocMsg(el, text, type) {
+function showMsg(el, text, type) {
   if (!el) return;
   el.textContent = text;
   el.className = type;
   el.style.display = 'block';
-  setTimeout(() => { el.style.display = 'none'; }, 4000);
+  setTimeout(() => { el.style.display = 'none'; }, 5000);
 }
 
 // ── Priority preview ──────────────────────────────────────
@@ -335,7 +392,6 @@ function initPriorityPreview() {
   const water  = document.getElementById('waterLevel');
   const status = document.getElementById('roadStatus');
   const box    = document.getElementById('priorityPreview');
-  const label  = document.getElementById('priorityLabel');
   if (!water || !status || !box) return;
 
   function update() {
@@ -350,62 +406,354 @@ function initPriorityPreview() {
       level = t('priority.low'); cls = 'bg-green-50 border border-green-200 text-green-800'; icon = 'fa-circle-check text-green-600';
     }
     box.className = cls + ' rounded-xl p-4 flex items-center gap-3 transition-all duration-300';
-    box.innerHTML = `<i class="fa-solid ${icon} text-lg flex-shrink-0"></i><div><div class="font-semibold text-sm">${level}</div><div class="text-xs opacity-70 mt-0.5" id="priorityLabel"></div></div>`;
+    box.innerHTML = `<i class="fa-solid ${icon} text-lg flex-shrink-0"></i><div><div class="font-semibold text-sm">${level}</div></div>`;
   }
   water.addEventListener('change', update);
   status.addEventListener('change', update);
   update();
 }
 
-// ── Report form feedback ──────────────────────────────────
+// ── Report API Integration ────────────────────────────────
+function generateUUID() {
+  return crypto.randomUUID ? crypto.randomUUID() : 'xxxx-xxxx-xxxx'.replace(/[x]/g, () => (Math.random()*16|0).toString(16));
+}
+
+function getSelectedText(id) {
+  const sel = document.getElementById(id);
+  if (!sel || !sel.options[sel.selectedIndex]) return "";
+  const opt = sel.options[sel.selectedIndex];
+  return opt.dataset.en || opt.value || "";
+}
+
 function initReportForm() {
   const form = document.getElementById('reportForm');
   if (!form) return;
-  form.addEventListener('submit', e => {
+  
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('submitReportBtn');
+    const msg = document.getElementById('formMsg');
+    
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-    setTimeout(() => {
-      btn.innerHTML = '<i class="fa-solid fa-check"></i> ' + (currentLang === 'bn' ? 'রিপোর্ট জমা হয়েছে' : 'Report Submitted');
-      btn.classList.replace('fm-btn-danger', 'fm-btn-primary');
-      setTimeout(() => {
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span data-i18n="report.form.submit">' + t('report.form.submit') + '</span>';
-        btn.classList.replace('fm-btn-primary', 'fm-btn-danger');
-        btn.disabled = false;
-        form.reset();
-        initPriorityPreview();
-      }, 2500);
-    }, 1500);
+    
+    const payload = {
+      report_id: generateUUID(),
+      road_area_name: document.getElementById('roadName').value,
+      division: getSelectedText('divisionSelect'),
+      district: getSelectedText('districtSelect'),
+      upazila: getSelectedText('upazilaSelect'),
+      thana: getSelectedText('thanaSelect'),
+      water_level: document.getElementById('waterLevel').value,
+      road_status: document.getElementById('roadStatus').value,
+      latitude: parseFloat(document.getElementById('latField').value) || null,
+      longitude: parseFloat(document.getElementById('lngField').value) || null,
+      note: document.getElementById('reportNote').value,
+      created_by_role: 'responder',
+      created_at: new Date().toISOString()
+    };
+
+    try {
+      if (!navigator.onLine) throw new Error("Offline");
+      const res = await fetch(`${API_BASE}/reports`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("API Error");
+      
+      if (resData.success) {
+        let msgTxt = currentLang === 'bn' ? 'রিপোর্ট সফলভাবে জমা হয়েছে।' : 'Report submitted successfully.';
+        if (payload.road_status === 'blocked' || payload.water_level === 'high') {
+          msgTxt += ' ' + t('report.warning.routing');
+        }
+        showMsg(msg, msgTxt, 'success');
+      } else {
+        showMsg(msg, resData.message || 'Error', 'error');
+      }
+      form.reset();
+      initPriorityPreview();
+    } catch (err) {
+      // Save offline
+      let offlineReports = JSON.parse(localStorage.getItem('fm_offline_reports') || '[]');
+      offlineReports.push(payload);
+      localStorage.setItem('fm_offline_reports', JSON.stringify(offlineReports));
+      
+      let msgTxt = currentLang === 'bn' ? 'রিপোর্টটি অফলাইনে সংরক্ষণ করা হয়েছে। ইন্টারনেট ফিরে এলে এটি সিঙ্ক হবে।' : 'Report saved offline. It will sync when internet returns.';
+      if (payload.road_status === 'blocked' || payload.water_level === 'high') {
+        msgTxt += ' ' + t('report.warning.routing');
+      }
+      showMsg(msg, msgTxt, 'error');
+      form.reset();
+      initPriorityPreview();
+    }
+    
+    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span data-i18n="report.form.submit">' + t('report.form.submit') + '</span>';
+    btn.disabled = false;
   });
 }
 
-// ── Route form feedback ───────────────────────────────────
+// ── Route / Triage API Integration ────────────────────────
 function initRouteForm() {
   const form = document.getElementById('routeForm');
   if (!form) return;
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('findRouteBtn');
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-    setTimeout(() => {
-      btn.innerHTML = '<i class="fa-solid fa-route"></i> <span data-i18n="citizen.form.submit">' + t('citizen.form.submit') + '</span>';
-      btn.disabled = false;
-    }, 2000);
+    
+    const payload = {
+      health_problem: document.getElementById('healthProblem').value,
+      patient_type: document.getElementById('patientType').value
+    };
+
+    let result = null;
+    try {
+      const res = await fetch(`${API_BASE}/triage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      result = await res.json();
+    } catch (err) {
+      // Fallback frontend triage
+      result = {
+        risk_level: "High",
+        recommendation: "Seek medical care immediately.",
+        facility_type: "Hospital",
+        priority: "High"
+      };
+    }
+    
+    // Display result on map panel placeholder
+    const mapPanel = document.querySelector('.fm-map-panel');
+    if (mapPanel && result) {
+      let colorClass = "text-green-500", bgClass = "bg-green-100";
+      if (result.risk_level === 'Critical') { colorClass = "text-red-600"; bgClass = "bg-red-100"; }
+      else if (result.risk_level === 'High') { colorClass = "text-amber-600"; bgClass = "bg-amber-100"; }
+      
+      mapPanel.innerHTML = `
+        <div class="fm-card w-full max-w-sm p-6 text-left">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center ${bgClass}">
+              <i class="fa-solid fa-heart-pulse text-xl ${colorClass}"></i>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500 uppercase font-bold tracking-wider">Assessed Risk Level</div>
+              <div class="text-lg font-black ${colorClass}">${result.risk_level}</div>
+            </div>
+          </div>
+          <div class="text-sm text-gray-700 mb-3 border-l-2 border-gray-200 pl-3">${result.recommendation}</div>
+          <div class="bg-gray-50 rounded-lg p-3 text-xs font-semibold text-gray-600 flex justify-between">
+            <span>Recommended:</span>
+            <span class="text-gray-900">${result.facility_type}</span>
+          </div>
+        </div>
+      `;
+    }
+    
+    btn.innerHTML = '<i class="fa-solid fa-route"></i> <span data-i18n="citizen.form.submit">' + t('citizen.form.submit') + '</span>';
+    btn.disabled = false;
+  });
+}
+
+// ── Dashboard Data Fetch ──────────────────────────────────
+let dashboardReports = [];
+
+async function initDashboard() {
+  if (!document.getElementById('dashTotalReports')) return;
+  
+  try {
+    const res = await fetch(`${API_BASE}/reports`);
+    if (res.ok) {
+      dashboardReports = await res.json();
+    }
+  } catch (err) {
+    // Show offline badge
+    const badge = document.getElementById('systemStatusBadge');
+    if (badge) {
+      badge.innerHTML = '<i class="fa-solid fa-wifi" style="text-decoration:line-through"></i> API Offline (Demo Data)';
+      badge.className = 'flex items-center gap-2 text-xs px-4 py-2 rounded-full border text-amber-500 border-amber-500 bg-transparent';
+    }
+    // Fallback dummy data
+    dashboardReports = [
+      {road_area_name: "Green Road", water_level: "high", road_status: "blocked", priority: "High"},
+      {road_area_name: "Mirpur 10", water_level: "medium", road_status: "risky", priority: "High"},
+      {road_area_name: "Jigatola", water_level: "low", road_status: "passable", priority: "Low"}
+    ];
+  }
+  
+  renderDashboardData();
+}
+
+function renderDashboardData() {
+  if (!document.getElementById('dashTotalReports')) return;
+  
+  const total = dashboardReports.length;
+  const blocked = dashboardReports.filter(r => (r.road_status||'').toLowerCase() === 'blocked').length;
+  const highPriority = dashboardReports.filter(r => (r.priority||'').toLowerCase() === 'high').length;
+  const risky = dashboardReports.filter(r => (r.road_status||'').toLowerCase() === 'risky').length;
+  
+  document.getElementById('dashTotalReports').textContent = total;
+  document.getElementById('dashBlockedRoads').textContent = blocked;
+  document.getElementById('dashHighPriority').textContent = highPriority;
+  document.getElementById('dashRiskyRoads').textContent = risky;
+  
+  const tbody = document.getElementById('dashTableBody');
+  if (!tbody) return;
+  
+  tbody.innerHTML = '';
+  dashboardReports.slice().reverse().slice(0, 10).forEach(r => {
+    const tr = document.createElement('tr');
+    
+    // Status badges logic
+    let wCls = 'fm-badge-gray', sCls = 'fm-badge-gray', pCls = 'fm-badge-gray';
+    const wl = (r.water_level||'').toLowerCase();
+    const rs = (r.road_status||'').toLowerCase();
+    const pr = (r.priority||'').toLowerCase();
+    
+    if(wl==='high') wCls='fm-badge-red'; else if(wl==='medium') wCls='fm-badge-amber'; else if(wl==='low') wCls='fm-badge-green';
+    if(rs==='blocked') sCls='fm-badge-red'; else if(rs==='risky') sCls='fm-badge-amber'; else if(rs==='passable') sCls='fm-badge-green';
+    if(pr==='high') pCls='fm-badge-red'; else if(pr==='medium') pCls='fm-badge-amber';
+    
+    tr.innerHTML = `
+      <td class="font-medium">${r.road_area_name || 'Unknown'}</td>
+      <td><span class="fm-badge ${wCls}" data-raw="${wl}">${capitalize(wl)}</span></td>
+      <td><span class="fm-badge ${sCls}" data-raw="${rs}">${capitalize(rs)}</span></td>
+      <td><span class="fm-badge ${pCls}">${capitalize(pr)}</span></td>
+      <td><button class="text-xs font-medium text-cyan-600">View</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  updateDashboardTableLanguage();
+}
+
+function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+function updateDashboardTableLanguage() {
+  document.querySelectorAll('#dashTableBody span[data-raw]').forEach(span => {
+    const raw = span.getAttribute('data-raw');
+    span.textContent = t('opt.' + raw) !== 'opt.' + raw ? t('opt.' + raw) : capitalize(raw);
+  });
+}
+
+// ── Offline Reports Page ──────────────────────────────────
+function initOfflineReports() {
+  const tbody = document.getElementById('offlineTableBody');
+  if (!tbody) return;
+  
+  function renderOfflineTable() {
+    let reports = JSON.parse(localStorage.getItem('fm_offline_reports') || '[]');
+    const countBadge = document.getElementById('offlineCountBadge');
+    const noData = document.getElementById('noOfflineData');
+    
+    countBadge.textContent = `${reports.length} Pending`;
+    tbody.innerHTML = '';
+    
+    if (reports.length === 0) {
+      noData.classList.remove('hidden');
+      document.getElementById('offlineTable').classList.add('hidden');
+      document.getElementById('syncAllBtn').disabled = true;
+      return;
+    }
+    
+    noData.classList.add('hidden');
+    document.getElementById('offlineTable').classList.remove('hidden');
+    document.getElementById('syncAllBtn').disabled = false;
+    
+    reports.forEach((r, idx) => {
+      const tr = document.createElement('tr');
+      const loc = [r.thana, r.upazila, r.district].filter(x=>x).join(', ');
+      
+      tr.innerHTML = `
+        <td class="font-medium">${r.road_area_name || 'Unnamed'}</td>
+        <td class="text-xs text-gray-500">${loc}</td>
+        <td><span class="fm-badge fm-badge-gray" data-i18n="opt.${(r.water_level||'').toLowerCase()}">${capitalize(r.water_level||'')}</span></td>
+        <td><span class="fm-badge fm-badge-gray" data-i18n="opt.${(r.road_status||'').toLowerCase()}">${capitalize(r.road_status||'')}</span></td>
+        <td><span class="text-xs font-bold">${r.priority||'Low'}</span></td>
+        <td>
+          <button class="fm-btn fm-btn-outline fm-btn-sm text-[0.7rem] px-2 py-1 qr-btn" data-idx="${idx}">
+            <i class="fa-solid fa-qrcode"></i> <span data-i18n="offline.btn.relay">${t('offline.btn.relay')}</span>
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+    applyTranslations();
+  }
+  
+  renderOfflineTable();
+  
+  // Sync logic
+  document.getElementById('syncAllBtn').addEventListener('click', async () => {
+    let reports = JSON.parse(localStorage.getItem('fm_offline_reports') || '[]');
+    if(reports.length === 0) return;
+    
+    const btn = document.getElementById('syncAllBtn');
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Syncing...';
+    btn.disabled = true;
+    
+    try {
+      if(!navigator.onLine) throw new Error("Offline");
+      const res = await fetch(`${API_BASE}/sync/offline-reports`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ device_id: 'web-client', reports: reports })
+      });
+      if (!res.ok) throw new Error("API Error");
+      
+      const data = await res.json();
+      localStorage.setItem('fm_offline_reports', '[]');
+      showMsg(document.getElementById('syncMsg'), currentLang === 'bn' ? `সাফল্য! ${data.synced} টি রিপোর্ট সিঙ্ক হয়েছে।` : `Success! ${data.synced} reports synced.`, 'success');
+      renderOfflineTable();
+    } catch (err) {
+      showMsg(document.getElementById('syncMsg'), currentLang === 'bn' ? 'সিঙ্ক ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন।' : 'Sync failed. Check internet connection.', 'error');
+    }
+    
+    btn.innerHTML = '<i class="fa-solid fa-rotate"></i> <span data-i18n="offline.sync">' + t('offline.sync') + '</span>';
+    btn.disabled = false;
+  });
+
+  // QR Modal logic
+  document.addEventListener('click', e => {
+    const qrBtn = e.target.closest('.qr-btn');
+    if (qrBtn) {
+      const idx = qrBtn.getAttribute('data-idx');
+      let reports = JSON.parse(localStorage.getItem('fm_offline_reports') || '[]');
+      const r = reports[idx];
+      if (r) {
+        document.getElementById('qrCodeContainer').innerHTML = '';
+        const payload = JSON.stringify(r);
+        new QRCode(document.getElementById('qrCodeContainer'), {
+          text: payload,
+          width: 200,
+          height: 200
+        });
+        document.getElementById('qrDataPreview').textContent = payload.substring(0, 100) + '...';
+        document.getElementById('qrModal').classList.remove('hidden');
+      }
+    }
+    if (e.target.closest('#closeQrModal') || (e.target.id === 'qrModal')) {
+      document.getElementById('qrModal').classList.add('hidden');
+    }
   });
 }
 
 // ── Init ──────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   applyTheme(currentTheme);
-  applyTranslations();
+  
   initMobileMenu();
   initLocationDropdowns();
   initGeolocation();
   initPriorityPreview();
   initReportForm();
   initRouteForm();
+  initDashboard();
+  initOfflineReports();
+  
+  applyTranslations(); // apply late to ensure dynamic elements get it
 
   // Theme toggle
   document.getElementById('themeToggle')?.addEventListener('click', () => {
@@ -415,7 +763,5 @@ document.addEventListener('DOMContentLoaded', () => {
   // Language toggle
   document.getElementById('langToggle')?.addEventListener('click', () => {
     setLang(currentLang === 'en' ? 'bn' : 'en');
-    const btn = document.getElementById('langToggle');
-    if (btn) btn.textContent = t('nav.lang.switch');
   });
 });
